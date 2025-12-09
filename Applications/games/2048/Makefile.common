@@ -18,8 +18,12 @@ MAPS = $(APPS:=.map)
 2048: $(app_2048_OBJS)
 
 $(APPS):
+#	Change the order of -ltermcap$(USERCPU) $(LINKER_TAIL) and add -lc$(USERCPU) for pico target.
+ifeq ($(TARGET),rpipico)
+	$(LINKER) $(LINKER_OPT) -o $@ $(CRT0) $^ $(LINKER_TAIL) -lc$(USERCPU) -ltermcap$(USERCPU)
+else
 	$(LINKER) $(LINKER_OPT) -o $@ $(CRT0) $^ -ltermcap$(USERCPU) $(LINKER_TAIL)
-
+endif
 # Clean up
 clean:
 	rm -f $(OBJS) $(APPS) $(MAPS)
